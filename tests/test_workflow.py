@@ -213,7 +213,7 @@ class WorkflowTests(unittest.TestCase):
                  original.replace('effort = "high"', 'effort = "ultra"'),
                  original.replace('["Read", "Glob", "Grep"]', '["Read", "Bash"]'),
                  original+'permissionMode = "bypassPermissions"\n',
-                 original.replace('model = "claude-opus-5-5"', 'model = 5'),
+                 original.replace('model = "claude-opus-5-6"', 'model = 5'),
                  original.replace('description = ', 'extra_description = '))
         for text in cases:
             with self.subTest(text=text[-100:]):
@@ -276,7 +276,7 @@ class WorkflowTests(unittest.TestCase):
             (self.codex / 'agents/planner.toml', 'xhigh', 'low'),
             (self.codex / 'agents/reviewer.toml', 'read-only', 'workspace-write'),
             (self.codex / 'agents/worker.toml', 'Act as the implementation owner.', 'Changed prompt.'),
-            (self.claude / 'agents/planner.md', 'claude-opus-5-5', 'claude-sonnet-5-5'),
+            (self.claude / 'agents/planner.md', 'claude-opus-5-6', 'claude-sonnet-5-6'),
             (self.claude / 'agents/reviewer.md', 'effort: "high"', 'effort: "low"'),
             (self.claude / 'agents/reviewer.md', '["Read", "Glob", "Grep"]', '["Read", "Glob", "Grep", "Bash"]'),
             (self.claude / 'agents/worker.md', 'Act as the implementation owner.', 'Changed prompt.'),
@@ -314,7 +314,7 @@ class WorkflowTests(unittest.TestCase):
         for target in ('codex', 'claude'):
             path = self.source / 'adapters' / target / 'worker.toml'
             text = path.read_text()
-            old = 'gpt-6-luna' if target == 'codex' else 'claude-sonnet-5-5'
+            old = 'gpt-6-luna' if target == 'codex' else 'claude-sonnet-5-6'
             path.write_text(text.replace(old, 'custom-provider-model'))
         self.run_cli('install', '--target', 'both')
         self.run_cli('verify', '--target', 'both')

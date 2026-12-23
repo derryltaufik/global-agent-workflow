@@ -4,9 +4,9 @@ One workflow and three role prompts, installed as native global configuration fo
 
 | Role | Codex | Claude Code | Access |
 | --- | --- | --- | --- |
-| `planner` | GPT-6 Astra, xhigh | Claude Opus 5.5, high | Read-only planning |
-| `worker` | GPT-6 Luna, high | Claude Sonnet 5.5, high | Bounded implementation and verification |
-| `reviewer` | GPT-6.1 Sol, high | Claude Opus 5.5, high | Read-only review |
+| `planner` | GPT-6 Astra, xhigh | Claude Opus 5.6, high | Read-only planning |
+| `worker` | GPT-6 Luna, high | Claude Sonnet 5.6, high | Bounded implementation and verification |
+| `reviewer` | GPT-6.1 Sol, high | Claude Opus 5.6, high | Read-only review |
 
 These are recommendations, not measured cross-vendor performance results. See [model selection and limitations](docs/model-selection.md) for the dated research and optional alternatives.
 
@@ -14,7 +14,7 @@ These are recommendations, not measured cross-vendor performance results. See [m
 
 - Python 3.11 or newer; the installer and tests use only the standard library.
 - A Codex CLI that supports standalone TOML custom agents, when installing for Codex.
-- Claude Code **2.1.284 or newer** for the default Opus 5.5 and Sonnet 5.5 assignments. Model access must also be available through your provider.
+- Claude Code **2.1.354 or newer** for the default Opus 5.6 and Sonnet 5.6 assignments. Model access must also be available through your provider.
 
 This repository does not install or upgrade either CLI or call models. Validation is offline. The local Claude Code 2.1.207 used during development was too old to validate native loading of these agents; model loading and live model evaluations have not been verified.
 
